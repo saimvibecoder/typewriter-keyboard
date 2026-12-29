@@ -1,0 +1,10 @@
+# private signing key: never commit
+signing/
+*.jks
+*.keystore
+password.txt
+.env*
+
+# build output
+out/
+*.apk

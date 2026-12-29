@@ -1,0 +1,2 @@
+package android.graphics;
+import java.awt.geom.*;public class Path{public Path2D.Float g=new Path2D.Float();public void reset(){g.reset();}public void moveTo(float x,float y){g.moveTo(x,y);}public void lineTo(float x,float y){g.lineTo(x,y);}public void quadTo(float a,float b,float x,float y){g.quadTo(a,b,x,y);}public void cubicTo(float a,float b,float c,float d,float x,float y){g.curveTo(a,b,c,d,x,y);}public void close(){g.closePath();}}
