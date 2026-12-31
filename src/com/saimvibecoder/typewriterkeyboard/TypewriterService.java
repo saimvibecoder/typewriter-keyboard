@@ -247,6 +247,7 @@ public final class TypewriterService extends InputMethodService implements Keybo
     private void showEmoji(boolean on) {
         if (on && emoji == null) {
             emoji = new EmojiPanel(this, Look.THEMES[theme], new EmojiPanel.Host() {
+                public boolean mayRemember() { return new FieldRules(field.inputType, field.imeOptions).mayRememberEmoji(prefs.ghost); }
                 public void emoji(String s) { InputConnection ic = getCurrentInputConnection(); if (ic != null) { feel.strike('a', prefs); ic.commitText(s, 1); editor.reset(); } }
                 public void back() { feel.strike(Keys.BACK, prefs); onKey(Keys.BACK); }
                 public void letters() { feel.strike('a', prefs); showEmoji(false); refresh(); }

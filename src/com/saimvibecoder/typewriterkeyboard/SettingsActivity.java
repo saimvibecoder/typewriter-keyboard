@@ -56,10 +56,10 @@ public final class SettingsActivity extends Activity {
         toggle("autocorrect", "Auto-correct", "Off by default, so Hinglish is left alone. Backspace undoes a fix", prefs.autocorrect);
         toggle("autocaps", "Capitalise sentences", null, prefs.autocaps);
         toggle("learn", "Remember new words", "Kept on this phone only", prefs.learn);
-        TextView clear = Ui.pill(this, "Forget learned words", false, new View.OnClickListener() { public void onClick(View v) {
-            new AlertDialog.Builder(SettingsActivity.this).setTitle("Forget learned words?").setMessage("The keyboard will lose the names and words it picked up from you.").setNegativeButton("Keep", null)
+        TextView clear = Ui.pill(this, "Forget words and emoji", false, new View.OnClickListener() { public void onClick(View v) {
+            new AlertDialog.Builder(SettingsActivity.this).setTitle("Forget words and emoji?").setMessage("The keyboard will lose the names, words and recent emoji it picked up from you.").setNegativeButton("Keep", null)
                 .setPositiveButton("Forget", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int i) {
-                    TypewriterService.forget = true; new File(getFilesDir(), TypewriterService.LEARNED).delete(); Toast.makeText(SettingsActivity.this, "Forgotten", Toast.LENGTH_SHORT).show(); } }).show(); } });
+                    TypewriterService.forget = true; new File(getFilesDir(), TypewriterService.LEARNED).delete(); new File(getFilesDir(), TypewriterService.LEARNED + ".tmp").delete(); prefs.sp.edit().remove("recent").apply(); Toast.makeText(SettingsActivity.this, "Forgotten", Toast.LENGTH_SHORT).show(); } }).show(); } });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Ui.dp(this, 50)); lp.topMargin = Ui.dp(this, 10); col.addView(clear, lp);
 
         head("Shortcuts");

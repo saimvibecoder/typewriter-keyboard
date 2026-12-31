@@ -36,10 +36,13 @@ public class PrivacyTest {
         check("ghost mode stores nothing", typeInto(text, 0, true, word).isEmpty());
         String n = typeInto(text, 0, false, "otp 483920 card 4111 1111 1111 1111 call 9876543210 ");
         check("numbers in a normal box are never stored", !n.matches("(?s).*\\t[^\\t]*\\d[^\\t]*\\t.*"));
+        check("control: emoji are remembered in a normal box", new FieldRules(text, 0).mayRememberEmoji(false));
+        check("ghost mode, incognito and passwords do not remember emoji", !new FieldRules(text, 0).mayRememberEmoji(true)
+            && !new FieldRules(text, FieldRules.NO_PERSONALIZED_LEARNING).mayRememberEmoji(false) && !new FieldRules(text | 0x80, 0).mayRememberEmoji(false));
         Suggester s = new Suggester(); s.learn("onlyonce", "said"); StringWriter w = new StringWriter(); s.save(w);
         check("a word typed once is not written", w.toString().isEmpty());
         s.learn("onlyonce", "said"); s.forgetAll(); w = new StringWriter(); s.save(w);
-        check("'Forget learned words' leaves nothing", w.toString().isEmpty());
+        check("forgetting leaves nothing", w.toString().isEmpty());
         System.out.println(fails + " failed"); if (fails > 0) System.exit(1);
     }
 }

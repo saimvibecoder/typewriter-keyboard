@@ -26,7 +26,7 @@ import java.util.List;
 
 /** Emoji drawer: recents first, then the nine Unicode groups. */
 final class EmojiPanel extends LinearLayout {
-    interface Host { void emoji(String s); void back(); void letters(); }
+    interface Host { boolean mayRemember(); void emoji(String s); void back(); void letters(); }
     private static final String[] TABS = {"\uD83D\uDD52", "\uD83D\uDE00", "\uD83D\uDC4B", "\uD83D\uDC3B", "\uD83C\uDF54", "\uD83D\uDE97", "\u26BD", "\uD83D\uDCA1", "\u2764\uFE0F", "\uD83C\uDFC1"};
 
     private final List<List<String>> groups = new ArrayList<List<String>>();
@@ -69,7 +69,7 @@ final class EmojiPanel extends LinearLayout {
         addView(top, new LayoutParams(-1, Math.round(44 * dp)));
 
         grid = new GridView(c); grid.setNumColumns(8); grid.setAdapter(adapter); grid.setVerticalScrollBarEnabled(false); grid.setPadding(Math.round(6 * dp), 0, Math.round(6 * dp), 0);
-        grid.setOnItemClickListener(new AdapterView.OnItemClickListener() { public void onItemClick(AdapterView<?> a, View v, int i, long id) { String e = shown.get(i); remember(e); host.emoji(e); } });
+        grid.setOnItemClickListener(new AdapterView.OnItemClickListener() { public void onItemClick(AdapterView<?> a, View v, int i, long id) { String e = shown.get(i); if (host.mayRemember()) remember(e); host.emoji(e); } });
         addView(grid, new LayoutParams(-1, 0, 1));
 
         LinearLayout bottom = new LinearLayout(c); bottom.setGravity(Gravity.CENTER_VERTICAL); int m = Math.round(8 * dp); bottom.setPadding(m, m / 2, m, m);

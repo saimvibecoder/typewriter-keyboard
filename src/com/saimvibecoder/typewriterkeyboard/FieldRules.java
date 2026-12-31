@@ -19,5 +19,8 @@ final class FieldRules {
         privateField = (imeOptions & NO_PERSONALIZED_LEARNING) != 0;
     }
 
+    /** Recent emoji: same promise as words, for ghost mode, incognito tabs and passwords. */
+    boolean mayRememberEmoji(boolean ghost) { return !ghost && !secret && !privateField; }
+
     boolean mayLearn(boolean learnOn, boolean ghost) { return learnOn && !ghost && !secret && !plain && !privateField; }
 }
